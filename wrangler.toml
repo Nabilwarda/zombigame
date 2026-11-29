@@ -1,0 +1,9 @@
+name = "zombie-rush"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zombie-rush-db"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+migrations_dir = "migrations"

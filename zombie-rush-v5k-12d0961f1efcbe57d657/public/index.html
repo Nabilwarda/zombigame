@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0f0b">
+<title>Zombie Rush</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="c" aria-label="Game"></canvas>
+<div id="auth" hidden>
+  <form class="card" id="authForm" autocomplete="on" novalidate>
+    <h1 id="aTitle"></h1>
+    <p id="aSub" class="muted"></p>
+    <label id="aUL" for="aU"></label>
+    <input id="aU" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" inputmode="text">
+    <label id="aPL" for="aP"></label>
+    <div class="pw"><input id="aP" name="password" type="password" autocomplete="current-password" maxlength="100"><button type="button" id="aShow" class="ghost"></button></div>
+    <div id="aErr" role="alert"></div>
+    <button type="submit" id="aLogin" class="primary"></button>
+    <button type="button" id="aReg" class="secondary"></button>
+    <button type="button" id="aGuest" class="link"></button>
+    <button type="button" id="aLang" class="link"></button>
+  </form>
+</div>
+<pre id="out" hidden></pre>
+<script src="config.js"></script>
+<script src="ads.js"></script>
+<script src="flag3d.js"></script>
+<script src="game.js"></script>
+<script type="module" src="r3d.js"></script>
+</body></html>

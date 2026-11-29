@@ -1,0 +1,15 @@
+{
+  "name": "zombie-rush",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zombie Rush: mobile-first 2D zombie shooter with server-side accounts, coins and an admin panel (Cloudflare Pages + D1).",
+  "scripts": {
+    "build:admin": "node scripts/build-admin.mjs",
+    "dev": "wrangler pages dev public --d1 DB=local-dev --binding ADMIN_PASSWORD=dev-admin-password ADMIN_PATH=dev-admin-path-123456",
+    "db:local": "wrangler d1 migrations apply zombie-rush-db --local",
+    "db:remote": "wrangler d1 migrations apply zombie-rush-db --remote",
+    "deploy:preview": "wrangler pages deploy public --project-name zombie-rush --branch preview",
+    "deploy:prod": "wrangler pages deploy public --project-name zombie-rush --branch main"
+  },
+  "devDependencies": { "wrangler": "^3" }
+}
