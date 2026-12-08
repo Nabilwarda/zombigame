@@ -98,3 +98,29 @@ Run caps (max coins per second a run can claim) are `MAX_COINS_PER_SEC` etc. in 
 3D is now the default at / (index.html). The 2D game is at /2d.html, and the 3D page falls back to it when WebGL or ES modules are missing. Add ?low for low quality, ?primitives for code-made shapes. /3d.html redirects to /.
 Quaternius CC0 models load from /models (about 2.1 MB). ?primitives uses the code-made shapes instead.
 Works in portrait and landscape. In landscape the 3D game uses a wider field and the menus stay a centered column. The 2D fallback (2d.html) keeps the portrait column only.
+
+## Skins shop (v6a)
+- Character and weapon skins; free and paid. Payment is MANUAL (InstaPay / Vodafone Cash). No gateway.
+- Player submits a transaction reference; the owner checks his payment app, then presses Confirm in the admin Orders tab. Refs are NOT verified automatically. Reused refs are blocked; rejected orders free the ref.
+- Payment handles and prices are set in admin > Shop settings (stored in D1, never in code).
+- Deploy: apply migrations/0004_skins.sql to production D1 BEFORE the new code (additive only).
+- Menu has one Continue/Play button; "Start over" is in Settings with a confirmation.
+
+## Offline / fast load (v7a)
+- public/sw.js is GENERATED. After any change in public/, run `npm run build:sw` (node scripts/build-sw.mjs) before deploying. It precaches every game file under a content hash, so each release replaces the old cache.
+- Pages try the network first (3.5 s) and fall back to the cache; game files load from the cache. /api is never cached.
+- Offline: the game starts and plays. Guests save on the device. Account login, the shop and run syncing need a connection; an account player who opens the game offline plays in guest mode on that device (the toast says so) and that offline progress is NOT merged into the account.
+- Models are quantized (2.1 MB to 1.1 MB). Hosting compression (gzip/brotli) applies on Cloudflare.
+
+## v7b/c/d additions
+- Ranks: 10 ranks across waves 1 to 131+, rank badge in HUD, rank-up banner, rank on menu and game-over. Waves are endless (server clamps at 500).
+- 7 new monsters (screamer, armored, leaper, necro, frost, charger, splitter) with unlock waves 6 to 18. Existing monsters got a darker look, red eyes and blood.
+- 4 new heroes (medic, marksman, pyro, ghost) and 5 new weapons (revolver, flamer, arc, grenade launcher, sniper). Names are whitelisted in src/lib.js. No new migration.
+- Shop lists scroll (drag and wheel).
+- Run `node scripts/build-sw.mjs` after any change in public/.
+- Perk popup: 8s countdown bar, auto-picks the perk you have the fewest of when time runs out, taps ignored for the first 0.65s.
+- v7d fixes: 3D memory leak fix (zombie geometries, materials and skeleton textures are now freed), WebGL context-loss handling, leg animation hysteresis (no idle/run flicker, keeps phase), new weapon drop visuals (crate, weapon, name label).
+- v7e: fixed broken weapon meshes (quantized model attributes were being written back as 16-bit when baking the transform, scattering the gun parts). Shop previews fixed.
+- v7f: premium skin redesign. Weapon skins use small procedural shaders (animated flame, dragon scales, lava cracks, phoenix feathers, frost crystals, neon scan lines, toxic ooze, chrome/gold glint) with a soft glow and a few ember sprites, plus per-skin muzzle flash, bullet trail and spark particles. New weapon skins: Inferno, Lava, Dragon Scale, Phoenix, Frost Dragon (Dragon Fire redone). New character skins: Dragon Knight, Inferno Lord (horns, wings, dragon helmet / flame crown). Prices of existing skins are unchanged; new ones are in src/lib.js SKINS and editable in the admin panel. Fixed: a weapon skin used to tint the whole 3D character, now it only touches the gun. All art is generated in code, no new assets.
+- v7g: ground weapon drops now show the real (fixed) gun model on a lit pad with a name label, instead of the grey box guns on a coloured slab.
+- v7h: ground weapon drops redesigned (larger rotating/bobbing models, per-weapon colour palette, beam, pad, larger labels, slimmer laser model).

@@ -18,3 +18,5 @@ All three are by Quaternius, marked "Public Domain (CC0)" on their poly.pizza pa
 Loader code public/vendor/GLTFLoader.js, BufferGeometryUtils.js and SkeletonUtils.js comes from three.js 0.160.0 (MIT, same license file).
 Not used: Mixamo assets (excluded on purpose), and unverified small-author packs.
 The code-made shapes remain as a fallback: add ?primitives to /3d.html to use them, or they show if the model files fail to load.
+
+v7b/c/d: no new third-party assets. New monsters, heroes, weapons and effects are code-made on the existing CC0 Quaternius models (tinted by shader).

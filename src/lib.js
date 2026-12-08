@@ -16,11 +16,16 @@ export const WEAPON_MASTERY = {
   rifle:   { max: 5, base: 110 },
   laser:   { max: 5, base: 150 },
   rocket:  { max: 5, base: 190 },
-  minigun: { max: 5, base: 240 }
+  minigun: { max: 5, base: 240 },
+  revolver: { max: 5, base: 90 },
+  flamer:  { max: 5, base: 130 },
+  arc:     { max: 5, base: 170 },
+  grenadel: { max: 5, base: 210 },
+  sniper:  { max: 5, base: 260 }
 };
 // Heroes: price to unlock (ranger is free and always owned). Each hero has one ability, levels 0..5.
-export const HEROES = { ranger: { price: 0 }, sapper: { price: 900 }, warden: { price: 1600 } };
-export const ABILITY = { ranger: { max: 5, base: 60 }, sapper: { max: 5, base: 90 }, warden: { max: 5, base: 120 } };
+export const HEROES = { ranger: { price: 0 }, sapper: { price: 900 }, warden: { price: 1600 }, medic: { price: 1200 }, marksman: { price: 2000 }, pyro: { price: 2800 }, ghost: { price: 3600 } };
+export const ABILITY = { ranger: { max: 5, base: 60 }, sapper: { max: 5, base: 90 }, warden: { max: 5, base: 120 }, medic: { max: 5, base: 100 }, marksman: { max: 5, base: 130 }, pyro: { max: 5, base: 160 }, ghost: { max: 5, base: 200 } };
 export const normHeroes = (raw) => {
   const o = raw && typeof raw === 'object' ? raw : {};
   const own = ['ranger'];
@@ -30,6 +35,33 @@ export const normHeroes = (raw) => {
   const sel = own.includes(o.sel) ? o.sel : 'ranger';
   return { own, sel, ab };
 };
+// Skins: 'c' = character skin, 'w' = weapon skin. price = default price in EGP (0 = free). The admin can override prices.
+// Paid skins are unlocked only when the admin confirms a manual payment order (or grants them). Visuals live in the client.
+export const SKINS = {
+  c_classic: { k: 'c', price: 0 }, c_desert: { k: 'c', price: 0 }, c_arctic: { k: 'c', price: 0 },
+  c_nightops: { k: 'c', price: 49 }, c_crimson: { k: 'c', price: 49 }, c_toxic: { k: 'c', price: 69 },
+  c_cyber: { k: 'c', price: 99 }, c_phantom: { k: 'c', price: 129 }, c_gold: { k: 'c', price: 149 },
+  c_dragon: { k: 'c', price: 179 }, c_inferno: { k: 'c', price: 179 },
+  w_default: { k: 'w', price: 0 }, w_olive: { k: 'w', price: 0 },
+  w_chrome: { k: 'w', price: 29 }, w_crimson: { k: 'w', price: 29 }, w_neon: { k: 'w', price: 49 },
+  w_toxic: { k: 'w', price: 49 }, w_gold: { k: 'w', price: 99 }, w_dragon: { k: 'w', price: 129 },
+  w_inferno: { k: 'w', price: 149 }, w_lava: { k: 'w', price: 99 }, w_scale: { k: 'w', price: 129 }, w_phoenix: { k: 'w', price: 149 }, w_frost: { k: 'w', price: 129 }
+};
+export const DEFAULT_SKIN = { c: 'c_classic', w: 'w_default' };
+export const PAY_METHODS = ['instapay', 'vodafone'];
+export const isSkin = (k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(SKINS, k);
+export const normSkins = (raw) => {
+  const o = raw && typeof raw === 'object' ? raw : {};
+  const own = [];
+  for (const id of Object.keys(SKINS)) if (SKINS[id].price === 0 || (Array.isArray(o.own) && o.own.includes(id))) own.push(id);
+  const sel = {};
+  for (const kind of ['c', 'w']) { const s = o.sel && o.sel[kind]; sel[kind] = isSkin(s) && SKINS[s].k === kind && own.includes(s) ? s : DEFAULT_SKIN[kind]; }
+  return { own, sel };
+};
+// Digits typed in Arabic-Indic form become ASCII digits.
+export const asciiDigits = (s) => String(s).replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x6f0));
+export const validRef = (r) => typeof r === 'string' && /^[A-Za-z0-9_-]{6,32}$/.test(r);
+export const validPayer = (r) => typeof r === 'string' && /^[A-Za-z0-9._@+-]{3,40}$/.test(r);
 export const upgradeCost = (def, level) => Math.round(def.base * Math.pow(1.55, level));
 
 const enc = new TextEncoder();
